@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dianjing</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;color:#f3f3f0;background:#0b101b}*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:auto;padding:32px 24px 48px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}.brand{font-weight:650;letter-spacing:.12em;color:#d48b7d;text-decoration:none}nav{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;padding:8px 18px;border:1px solid transparent;border-radius:6px;background:transparent;color:#aeb6c3;cursor:pointer}button[aria-pressed=true]{color:#f3f3f0;border-color:#79534f;background:#211b25}video{width:100%;height:auto;max-height:74vh;display:block;background:#06080e;object-fit:contain;border-radius:8px}a{color:#dca494;text-underline-offset:4px}footer{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-top:20px}details{max-width:760px;color:#aeb6c3;font-size:14px}summary{cursor:pointer}details p{margin:12px 0}#error{color:#dca494}button:focus-visible,a:focus-visible{outline:2px solid #d48b7d;outline-offset:3px}@media(max-width:650px){main{padding:20px 14px}header{align-items:flex-start;flex-direction:column;gap:14px}footer{flex-direction:column}nav button{padding:7px 15px}}
+</style>
+</head>
+<body><main>
+<header><a class="brand" href="../">DIANJING</a><nav aria-label="Video">
+<a href="../#examples" style="padding:8px 18px;text-decoration:none">Demos</a>
+<button type="button" data-clip="film" aria-pressed="true">Film</button>
+<button type="button" data-clip="demo" aria-pressed="false">Demo</button>
+</nav></header>
+<video id="player" controls playsinline preload="metadata" poster="poster.jpg?v=prior1"><source src="film.mp4?v=seek5" type="video/mp4"><track kind="chapters" src="chapters.vtt" srclang="en" label="Chapters"></video>
+<footer><details><summary>Video sources</summary><p>Video-prior examples: <a href="https://aivideo.hunyuan.tencent.com/" target="_blank" rel="noopener">HunyuanVideo</a> · <a href="https://www.bilibili.com/video/BV1TSnf6iE4s" target="_blank" rel="noopener">MJ Universe</a>.</p></details></footer>
+</main><script>
+const clips={film:'film.mp4?v=seek5',demo:'demo.mp4?v=refined'};
+const player=document.getElementById('player');
+document.querySelectorAll('[data-clip]').forEach(button=>button.addEventListener('click',()=>{const key=button.dataset.clip;player.pause();player.src=clips[key];player.poster=key==='film'?'poster.jpg?v=prior1':'';player.querySelectorAll('track').forEach(t=>t.remove());player.load();document.querySelectorAll('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}));
+
+</script></body></html>

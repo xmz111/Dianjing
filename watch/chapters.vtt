@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.000
+Action-conditioned worlds
+
+00:00:08.000 --> 00:00:14.000
+A rich video prior
+
+00:00:14.000 --> 00:00:24.000
+Same start, different actions
+
+00:00:24.000 --> 00:00:30.000
+Preserve the prior
+
+00:00:30.000 --> 00:00:42.000
+EEF actions through AdaLN
+
+00:00:42.000 --> 00:00:54.000
+High-noise-focused training
+
+00:00:54.000 --> 00:01:06.000
+Native latent references
+
+00:01:06.000 --> 00:01:18.000
+Across robots and tasks
+
+00:01:18.000 --> 00:01:26.000
+WorldOracle
+
+00:01:26.000 --> 00:01:30.000
+Dianjing

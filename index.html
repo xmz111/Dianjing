@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff">
+<title>Dianjing · Most of the Way There</title>
+<meta name="description" content="Turning a strong video prior into an action-conditioned world model. Shared EEF actions, high-noise-focused training, and native latent references. Only 0.34% trainable parameters.">
+<meta property="og:title" content="Dianjing · Most of the Way There"><meta property="og:description" content="A strong video prior. Physical action grounding. Only 0.34% trainable parameters."><meta property="og:type" content="website"><meta property="og:url" content="https://xmz111.github.io/Dianjing"><meta property="og:image" content="https://xmz111.github.io/Dianjing/assets/posters/social.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xmz111.github.io/Dianjing/">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=arxiv7"><script src="app.js?v=native6" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header wrap"><a class="brand" href="#"><img src="assets/mark.svg" width="28" height="28" alt="">Dianjing</a><nav aria-label="Main navigation"><a href="#control">Control</a><a href="#method">Method</a><a href="#examples">Demos</a><a href="#results">Results</a><a class="paper-link" href="https://arxiv.org/abs/2611.34435" target="_blank" rel="noopener">Paper <span>arXiv</span></a></nav></header>
+<main id="main">
+<section class="hero wrap">
+<p class="eyebrow">ACTION-CONDITIONED WORLD MODELING</p>
+<h1>Most of the <em>way there.</em></h1>
+<p class="hero-subtitle">Turning a strong video prior into an<br class="wide-only"> action-conditioned world model.</p>
+<div class="hero-actions"><a class="button primary" href="#film">Watch the film <span>1:30</span></a><a class="button" href="https://arxiv.org/abs/2611.34435" target="_blank" rel="noopener">Read the paper</a></div>
+<div class="hero-feature" id="film">
+<video id="method-film" controls playsinline loop preload="auto" poster="watch/poster.jpg?v=prior1" aria-label="Dianjing method film"><source src="watch/film.mp4?v=seek5" type="video/mp4"></video>
+
+</div>
+<div class="facts"><div><strong>0.34<span>%</span></strong><p>trainable parameters</p></div><div><strong>65<span> h</span></strong><p>robot adaptation video</p></div><div><strong>33<span>B</span></strong><p>frozen video prior</p></div></div>
+<div class="authors"><p>Zanyi Wang<sup>1,2</sup> · Xia Chen<sup>2</sup> · Liu Liu<sup>2,†</sup> · Xianglong Guo<sup>3</sup> · Dengyang Jiang<sup>4</sup><br>Haodong Li<sup>1</sup> · Tingyang Xiao<sup>2</sup> · Wenhao Hu<sup>5</sup> · Zhizhong Su<sup>2</sup></p><p class="affiliations"><span><sup>1</sup> UC San Diego</span><span><sup>2</sup> Horizon Robotics</span><span><sup>3</sup> Nanjing University</span><span><sup>4</sup> HKUST</span><span><sup>5</sup> Zhejiang University</span></p><p class="metadata">† Project leader</p></div>
+</section>
+<section class="tinted section" id="control"><div class="wrap">
+<div class="heading"><div><p class="eyebrow">PHYSICAL ACTION GROUNDING</p><h2>Same start.<br><em>Different futures.</em></h2></div></div>
+<div class="control-film"><video id="control-video" controls playsinline muted loop preload="none" poster="assets/posters/control-ghost.jpg" aria-label="Synchronized action A and B predictions with projected command ghosts"><source src="watch/demo.mp4" type="video/mp4"></video></div>
+</div></section>
+<section class="section wrap" id="method">
+<div class="heading"><div><p class="eyebrow">THE INTUITION</p><h2>Preserve the prior.<br><em>Ground it in actions.</em></h2></div><p>A strong video prior. A lightweight connection to robot actions.</p></div>
+<figure class="paper-figure"><a href="assets/figures/method.pdf" target="_blank" rel="noopener" aria-label="Open the full method figure as a vector PDF"><img src="assets/figures/method.webp" width="3000" height="1353" alt="Dianjing method: a frozen video prior with LoRA, shared EEF30 actions through AdaLN, high-noise sampling, and clean latent references for the next chunk." loading="lazy"></a><figcaption><span>The complete method, from the paper.</span><a href="assets/figures/method.pdf" target="_blank" rel="noopener">Open full figure</a></figcaption></figure>
+<div class="method-tabs" role="tablist" aria-label="Explore the three design choices"><button id="tab-actions" role="tab" aria-controls="panel-actions" aria-selected="true" tabindex="0">EEF actions + AdaLN</button><button id="tab-noise" role="tab" aria-controls="panel-noise" aria-selected="false" tabindex="-1">High-noise training</button><button id="tab-history" role="tab" aria-controls="panel-history" aria-selected="false" tabindex="-1">Native latent references</button></div>
+<div class="method-panel eef-panel" id="panel-actions" role="tabpanel" aria-labelledby="tab-actions" tabindex="0"><figure class="eef-figure" tabindex="0" aria-label="End-effector diagram; scroll horizontally on small screens"><a href="assets/figures/eef.svg?v=compact4" target="_blank" rel="noopener" aria-label="Open the end-effector action diagram"><img src="assets/figures/eef.svg?v=compact4" width="1728" height="680" alt="AgiBot and YAM commands share relative and absolute end-effector coordinates. Each block adds a linear action projection to native noise modulation. Norm, scale and shift precede attention and MLP; gates precede residual addition. Conceptual schematic." loading="lazy"></a></figure></div>
+<div class="method-panel" id="panel-noise" role="tabpanel" aria-labelledby="tab-noise" tabindex="0" hidden><div><h3>Learn motion at high noise.</h3><p>Sample more high-noise timesteps, with uniform loss weights.</p></div><aside><strong class="method-stat">&gt; 50<span>%</span></strong><p>of the training signal at σ ≥ 0.9</p></aside></div>
+<div class="method-panel eef-panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden><figure class="eef-figure" tabindex="0" aria-label="Native reference attention diagram; scroll horizontally on small screens"><a href="assets/figures/references.svg?v=compact4" target="_blank" rel="noopener" aria-label="Open the native reference attention diagram"><img src="assets/figures/references.svg?v=compact4" width="1728" height="680" alt="Three clean generated latents and the image reference become native reference tokens. References, text and target video tokens share the existing self-attention mechanism. The next generated tail becomes the past reference for the following chunk. Conceptual connectivity, not measured attention weights." loading="lazy"></a></figure></div>
+</section>
+
+
+<section class="tinted section" id="results"><div class="wrap"><div class="heading"><div><p class="eyebrow">WORLDORACLE</p><h2>Leading results.<br><em>Minimal adaptation.</em></h2></div><p>With 65 hours of robot video and only 0.34% trainable parameters, Dianjing ranks first on four of five WorldOracle tracks and second on AgiBot-Long. On YAM Core, it leads GE-Sim 2.0 by 7.74 SV points.</p></div>
+<div class="result-chart"><div class="result-tabs" role="group" aria-label="Select an evaluation track"><button data-track="0" aria-pressed="false">AgiBot Core</button><button data-track="1" aria-pressed="true">YAM Core</button><button data-track="2" aria-pressed="false">Policy</button><button data-track="3" aria-pressed="false">AgiBot Long</button><button data-track="4" aria-pressed="false">YAM Long</button></div><div class="chart-heading"><h3 id="chart-title">YAM Core</h3><span>SV · higher is better</span></div><div id="result-bars" aria-label="YAM Core score chart"><div class="bar-row is-ours"><span class="bar-name">Dianjing</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:81.42%"></span></div><span class="bar-value">70.71</span></div><div class="bar-row"><span class="bar-name">GE-Sim 2.0</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:65.94%"></span></div><span class="bar-value">62.97</span></div><div class="bar-row"><span class="bar-name">BWM</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:65.82%"></span></div><span class="bar-value">62.91</span></div><div class="bar-row"><span class="bar-name">OpenDW</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:63.64%"></span></div><span class="bar-value">61.82</span></div><div class="bar-row"><span class="bar-name">GigaWorld-1</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:55.00%"></span></div><span class="bar-value">57.50</span></div><div class="bar-row"><span class="bar-name">Cosmos 3</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:51.62%"></span></div><span class="bar-value">55.81</span></div><div class="bar-row"><span class="bar-name">DreamDojo</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:42.16%"></span></div><span class="bar-value">51.08</span></div><div class="bar-row"><span class="bar-name">IRASim</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:35.50%"></span></div><span class="bar-value">47.75</span></div><div class="bar-row"><span class="bar-name">Ctrl-World</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:31.20%"></span></div><span class="bar-value">45.60</span></div><div class="bar-row"><span class="bar-name">ABot-PhysWorld</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:18.92%"></span></div><span class="bar-value">39.46</span></div><div class="bar-row"><span class="bar-name">Vid2World</span><div class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:13.64%"></span></div><span class="bar-value">36.82</span></div></div><div class="chart-axis" aria-hidden="true"><div><span style="left:0%">30</span><span style="left:20%">40</span><span style="left:40%">50</span><span style="left:60%">60</span><span style="left:80%">70</span><span style="left:100%">80</span></div></div><p id="chart-note" class="chart-note" role="status">Axis starts at 30 · displayed range 30–80.</p></div>
+<script id="results-data" type="application/json">{"source":"https://arxiv.org/abs/2611.34435, Table 2","context":"Official test SV reported in the paper, not a live leaderboard","axis":[30,80],"tracks":["AgiBot Core","YAM Core","Policy","AgiBot Long","YAM Long"],"models":[{"name":"Dianjing","scores":[73.48,70.71,64.25,56.43,54.76]},{"name":"GE-Sim 2.0","scores":[73.2,62.97,62.61,62.57,49.34]},{"name":"OpenDW","scores":[66.48,61.82,54.34,48.39,46.55]},{"name":"BWM","scores":[66.08,62.91,57.26,54.53,54.73]},{"name":"GigaWorld-1","scores":[56.69,57.5,38.96,45.45,46.4]},{"name":"Cosmos 3","scores":[55.03,55.81,41.84,28.3,32.71]},{"name":"DreamDojo","scores":[52.22,51.08,42.36,29.15,28.52]},{"name":"Ctrl-World","scores":[51.51,45.6,33.91,32.85,23.02]},{"name":"IRASim","scores":[50.94,47.75,44.87,37.2,36.8]},{"name":"ABot-PhysWorld","scores":[48.48,39.46,30.74,18.87,13.24]},{"name":"Vid2World","scores":[36.94,36.82,32.86,18.68,16.64]}]}</script>
+</div></section>
+
+<section class="section wrap" id="examples"><div class="heading"><div><p class="eyebrow">SELECTED GENERATED PREDICTIONS</p><h2>Different robots.<br><em>Different interactions.</em></h2></div></div>
+<div class="demo-grid" id="demo-grid">
+<figure class="demo"><video controls muted playsinline loop preload="none" poster="materials/round7/D14.jpg" aria-label="Drawer push and retreat, YAM, 14.5 seconds"><source src="materials/round7/D14.mp4" type="video/mp4"></video><figcaption><h3>Drawer push and retreat</h3><span>YAM · 14.5 s</span></figcaption></figure>
+<figure class="demo"><video controls muted playsinline loop preload="none" poster="materials/round2/L06.jpg" aria-label="Two towels, AgiBot, 16 seconds"><source src="materials/round2/L06.mp4" type="video/mp4"></video><figcaption><h3>Two towels</h3><span>AgiBot · 16.0 s</span></figcaption></figure>
+<figure class="demo"><video controls muted playsinline loop preload="none" poster="materials/round8/D39.jpg" aria-label="Fruit out and back, Policy, 11.1 seconds"><source src="materials/round8/D39.mp4" type="video/mp4"></video><figcaption><h3>Fruit out and back</h3><span>Policy · 11.1 s</span></figcaption></figure>
+<figure class="demo"><video controls muted playsinline loop preload="none" poster="materials/round5/L12.jpg" aria-label="Towel repositioning, Policy, 10.7 seconds"><source src="materials/round5/L12.mp4" type="video/mp4"></video><figcaption><h3>Towel repositioning</h3><span>Policy · 10.7 s</span></figcaption></figure>
+</div>
+</section>
+<section class="section wrap closing"><div class="citation-heading"><h3>Cite Dianjing</h3><button class="button" id="copy-citation">Copy BibTeX</button></div><pre id="citation-text">@misc{wang2026dianjing,
+  title = {Most of the Way There: Turning a Strong Video Prior
+           into an Action-Conditioned World Model},
+  author = {Zanyi Wang and Xia Chen and Liu Liu and Xianglong Guo
+            and Dengyang Jiang and Haodong Li and Tingyang Xiao
+            and Wenhao Hu and Zhizhong Su},
+  year = {2026},
+  eprint = {2611.34435},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2611.34435}
+}</pre><p id="copy-status" class="metadata" role="status"></p>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="#"><img src="assets/mark.svg" width="25" height="25" alt="">Dianjing</a><p>A finishing touch to a strong video prior.</p><div><a href="https://arxiv.org/abs/2611.34435">Paper</a><a href="#film">Film</a></div></footer>
+</body></html>
